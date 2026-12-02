@@ -11,8 +11,8 @@ export default function Hero() {
             </h1>
 
             <p className="m-0 mb-6 max-w-[56ch] text-base leading-[1.6] text-fg tracking-[-0.005em]">
-                I build stuff for fun. Mostly circuit boards, Chrome extensions, and web apps. I
-                study computer engineering.
+                I build stuff for fun. Mostly web apps and chrome extensions, and lately
+                hardware and circuits. I study computer engineering.
             </p>
 
             <p className="flex flex-row flex-wrap items-center gap-y-1.5 gap-x-[14px] mt-[18px] mb-0 mx-0 font-mono text-[11px] text-fg-subtle tracking-[0.02em]">
