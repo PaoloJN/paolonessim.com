@@ -59,10 +59,6 @@ export default function ActivityClient({ data }: { data: Contributions }) {
     return (
         <section className="py-10" id="activity">
             <EyebrowLine label="04 · Activity" />
-            <p className="text-sm leading-[1.65] text-fg-muted tracking-[-0.005em] m-0 mb-[18px]">
-                What I&apos;ve been shipping lately — pulled from GitHub and Claude Code.
-            </p>
-
             <div className="flex flex-nowrap items-center gap-3 w-full mb-3">
                 <Tabs
                     value={source}

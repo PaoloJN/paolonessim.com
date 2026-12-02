@@ -8,29 +8,30 @@ export type Role = {
 
 export const experience: Role[] = [
     {
-        when: "Aug 2025 — now",
+        when: "Aug 2025 — 2026",
         title: "Research Intern",
         org: "UMD CPSE",
-        body: "Building the vision pipeline for Magic Gambit v2, the lab's robotic chess system. Camera → board state → motion planning, all in real time.",
+        orgSuffix: ", Clark School of Engineering",
+        body: "Designed the board-sensing and control hardware for Magic Gambit v2, a robotic chess system. Built a 64-sensor Hall-effect board and a custom ESP32 controller PCB in KiCad, and an ESP-NOW link from the controller to the robotic arm. The sensor board worked on first power-up and scans the full board at 10 Hz.",
     },
     {
-        when: "Jan 2026 — now",
-        title: "CE Participant",
+        when: "Jan — May 2026",
+        title: "Computer Engineering Participant",
         org: "NASA L'SPACE",
         orgSuffix: " Mission Concept Academy",
-        body: "Designing a space mission with a multidisciplinary team — requirements through Preliminary Design Review. Engineering documents, technical reports, formal reviews.",
+        body: "Took a space mission concept through Preliminary Design Review with a multidisciplinary team. Wrote systems, science, and operations documentation to NASA standards.",
     },
     {
         when: "Jun — Aug 2025",
-        title: "HW/SW Engineer",
+        title: "Hardware/Software Engineer",
         org: "UMD CPSE",
         orgSuffix: " Summer Program",
-        body: 'Built "ICantSee," a proof-of-concept assistive system using computer vision + haptic feedback for visually impaired users. Got invited back as a research intern.',
+        body: "Built ICantSee, an assistive device that uses computer vision and haptic feedback to help visually impaired users sense obstacles. I was asked to stay on as a research intern afterward.",
     },
     {
         when: "Jan 2023 — now",
-        title: "Full-Stack Dev",
+        title: "Founder, Full-Stack Developer",
         org: "Nessimworks",
-        body: "Production websites and web apps for small-business and nonprofit clients. Requirements, design, build, ship, support. React / Next.js / WordPress.",
+        body: "Websites and web apps for small-business and nonprofit clients, built with React, Next.js, and PostgreSQL. I'm the sole developer of destatehousing.com, the Delaware State Housing Authority's public site.",
     },
 ];

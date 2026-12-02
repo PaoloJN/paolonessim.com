@@ -27,7 +27,7 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
     metadataBase: new URL("https://paolonessim.com"),
     title: {
-        default: `${siteConfig.fullName} — Engineer`,
+        default: siteConfig.fullName,
         template: `%s · ${siteConfig.fullName}`,
     },
     description: siteConfig.description,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
         title: siteConfig.fullName,
         description: siteConfig.description,
         images: [siteConfig.ogImage],
-        creator: "@paolonessim",
+        creator: "@paolojn",
     },
     icons: {
         icon: "/favicon.ico",

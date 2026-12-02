@@ -4,11 +4,11 @@ export const siteConfig = {
     name: "Paolo JN",
     fullName: "Paolo Nessim",
     description:
-        "Paolo Nessim — computer engineer building real-time systems that blend software, data, and hardware.",
+        "Paolo Nessim is a computer engineering student in Rockville, Maryland. He designs PCBs, writes firmware, and builds web apps and Chrome extensions.",
     url: "https://paolonessim.com",
     ogImage: "/api/og",
     location: {
-        city: "College Park, MD",
+        city: "Rockville, MD",
         timezone: "America/New_York",
     },
     links: {
@@ -16,6 +16,6 @@ export const siteConfig = {
         github: "https://github.com/paolojn",
         linkedin: "https://linkedin.com/in/paolonessim",
         twitter: "https://x.com/paolojn",
-        resume: "https://www.linkedin.com/in/paolonessim",
+        resume: "https://github.com/PaoloJN/resume/blob/main/resume.pdf",
     },
 } as const;

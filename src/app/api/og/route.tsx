@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 type Parameters = {
     title?: string;
@@ -10,9 +12,9 @@ export async function GET(request: Request) {
         const parameters: Parameters = Object.fromEntries(searchParams);
         const { title } = parameters;
 
-        const interRegular = await fetch(
-            new URL("/public/fonts/inter/regular.ttf", import.meta.url),
-        ).then((res) => res.arrayBuffer());
+        const interRegular = await readFile(
+            join(process.cwd(), "public/fonts/inter/regular.ttf"),
+        );
 
         return new ImageResponse(
             (
@@ -83,8 +85,8 @@ export async function GET(request: Request) {
                                 letterSpacing: "-0.005em",
                             }}
                         >
-                            Computer engineer building real-time systems that blend software, data,
-                            and hardware.
+                            Computer engineering student. PCBs, firmware, web apps and Chrome
+                            extensions.
                         </div>
                     </div>
 
@@ -109,7 +111,7 @@ export async function GET(request: Request) {
                                     display: "block",
                                 }}
                             />
-                            <span>College Park, MD</span>
+                            <span>Rockville, MD</span>
                         </div>
                         <div>github.com/paolojn</div>
                     </div>
@@ -121,7 +123,8 @@ export async function GET(request: Request) {
                 fonts: [{ name: "Inter", data: interRegular, weight: 400 }],
             },
         );
-    } catch {
+    } catch (error) {
+        console.error("OG image generation failed", error);
         return new Response("Failed to generate the image", {
             status: 500,
         });

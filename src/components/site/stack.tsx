@@ -16,11 +16,6 @@ export default function Stack() {
     return (
         <section className="py-10" id="uses">
             <EyebrowLine label="06 · Stack & uses" />
-            <p className="text-sm leading-[1.65] text-fg-muted tracking-[-0.005em] m-0 mb-[18px]">
-                What&apos;s on the laptop. Built up over a few years — mostly stable. I switch
-                slowly and only when something is clearly better.
-            </p>
-
             <div className="mt-2 border border-rule-subtle rounded-md bg-bg-elevated overflow-hidden">
                 <div className="flex items-center gap-3 px-3 py-2 bg-bg-overlay border-b border-rule-subtle">
                     <span className="inline-flex gap-1.5" aria-hidden>

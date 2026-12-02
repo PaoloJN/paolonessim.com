@@ -5,10 +5,6 @@ export default function Experience() {
     return (
         <section className="py-10" id="xp">
             <EyebrowLine label="03 · Experience" />
-            <p className="text-sm leading-[1.65] text-fg-muted tracking-[-0.005em] m-0 mb-[18px]">
-                Research, robotics, and the client work that pays for it.
-            </p>
-
             <div className="flex flex-col">
                 {experience.map((r) => (
                     <div

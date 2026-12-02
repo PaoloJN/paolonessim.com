@@ -4,7 +4,7 @@ import Hero from "@/components/site/hero";
 import Work from "@/components/site/work";
 import Experience from "@/components/site/experience";
 import Activity from "@/components/site/activity";
-// import Education from "@/components/site/education";
+import Education from "@/components/site/education";
 import Stack from "@/components/site/stack";
 import Writing from "@/components/site/writing";
 import Bookmarks from "@/components/site/bookmarks";
@@ -38,7 +38,7 @@ export default function Home() {
                 <div className="divide-y divide-rule-subtle">
                     <Work />
                     <Experience />
-                    {/* <Education /> */}
+                    <Education />
                     <Stack />
                     <Writing />
                     <Bookmarks />

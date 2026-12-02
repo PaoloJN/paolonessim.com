@@ -9,18 +9,30 @@ import { editorialTabsList, editorialTabsTrigger } from "./tabs-style";
 
 type Tag = "all" | Bookmark["tag"];
 
-const TAGS: { label: string; value: Tag }[] = [
-    { label: "All", value: "all" },
-    { label: "Design", value: "design" },
-    { label: "Engineering", value: "engineering" },
-    { label: "Writing", value: "writing" },
-    { label: "Weird", value: "weird" },
-];
-
 const TAG_ORDER: Bookmark["tag"][] = ["design", "engineering", "writing", "weird"];
+
+const TAG_LABEL: Record<Bookmark["tag"], string> = {
+    design: "Design",
+    engineering: "Engineering",
+    writing: "Writing",
+    weird: "Weird",
+};
 
 export default function Bookmarks() {
     const [tag, setTag] = useState<Tag>("all");
+
+    const activeTags = useMemo(() => {
+        const present = new Set(bookmarks.map((b) => b.tag));
+        return TAG_ORDER.filter((t) => present.has(t));
+    }, []);
+
+    const tabs = useMemo<{ label: string; value: Tag }[]>(
+        () => [
+            { label: "All", value: "all" },
+            ...activeTags.map((t) => ({ label: TAG_LABEL[t], value: t as Tag })),
+        ],
+        [activeTags],
+    );
 
     const visible = useMemo(() => {
         const filtered = tag === "all" ? bookmarks : bookmarks.filter((b) => b.tag === tag);
@@ -32,13 +44,9 @@ export default function Bookmarks() {
     return (
         <section className="py-10" id="bm">
             <EyebrowLine label="08 · Bookmarks" count={`${visible.length}`} />
-            <p className="text-sm leading-[1.65] text-fg-muted tracking-[-0.005em] m-0 mb-[18px]">
-                Things I revisit. People doing better work than me.
-            </p>
-
             <Tabs value={tag} onValueChange={(v) => setTag(v as Tag)}>
                 <TabsList className={`${editorialTabsList} mb-5`}>
-                    {TAGS.map((t) => (
+                    {tabs.map((t) => (
                         <TabsTrigger
                             key={t.value}
                             value={t.value}

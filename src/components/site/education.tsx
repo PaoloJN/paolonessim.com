@@ -10,10 +10,10 @@ type Cat = "all" | Course["cat"];
 
 const TABS: { label: string; value: Cat }[] = [
     { label: "All", value: "all" },
-    { label: "EE", value: "ee" },
+    { label: "Engineering", value: "ee" },
     { label: "CS", value: "cs" },
     { label: "Math", value: "math" },
-    { label: "Physics", value: "phys" },
+    { label: "Science", value: "phys" },
 ];
 
 const CAT_BAR: Record<Course["cat"], string> = {
@@ -112,16 +112,18 @@ export default function Education() {
                                     ? "max-[580px]:border-l-0 border-l border-rule-subtle"
                                     : ""
                             } text-sm text-fg transition-colors duration-150 min-w-0 hover:bg-bg-overlay`}
-                            key={c.code}
+                            key={c.name}
                         >
                             <span
                                 className={`w-0.5 h-[22px] rounded-[1px] ${CAT_BAR[c.cat]}`}
                                 aria-hidden
                             />
                             <div className="min-w-0 flex flex-col gap-0.5">
-                                <span className="font-mono text-[11px] text-fg-subtle tracking-[0.02em]">
-                                    {c.code}
-                                </span>
+                                {c.code ? (
+                                    <span className="font-mono text-[11px] text-fg-subtle tracking-[0.02em]">
+                                        {c.code}
+                                    </span>
+                                ) : null}
                                 <span
                                     className={`text-[12.5px] whitespace-nowrap overflow-hidden text-ellipsis ${
                                         c.status === "planned" ? "text-fg-muted" : "text-fg"

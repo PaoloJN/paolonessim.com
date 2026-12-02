@@ -10,10 +10,6 @@ export default function Writing() {
     return (
         <section className="py-10" id="writing">
             <EyebrowLine label="07 · Writing" count={`${all.length}`} />
-            <p className="text-sm leading-[1.65] text-fg-muted tracking-[-0.005em] m-0 mb-[18px]">
-                Notes from building. Mostly engineering-flavored.
-            </p>
-
             {writings.length === 0 ? (
                 <p className="text-sm text-fg-subtle tracking-[-0.005em] italic font-serif border-t border-rule-subtle pt-5">
                     Nothing published yet. Drafts in progress.

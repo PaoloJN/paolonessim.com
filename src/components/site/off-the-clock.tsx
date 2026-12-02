@@ -54,10 +54,6 @@ export default async function OffTheClock() {
     return (
         <section className="py-10" id="off">
             <EyebrowLine label="09 · Off the clock" />
-            <p className="text-sm leading-[1.65] text-fg-muted tracking-[-0.005em] m-0 mb-1.5">
-                Gym, bikes, and a song I&apos;ve worn out this month.
-            </p>
-
             <div className="grid grid-cols-1 gap-3 mt-3.5">
                 <a
                     href={track.url}

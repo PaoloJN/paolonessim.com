@@ -65,7 +65,7 @@ function ProjectRow({
                     {p.kind === "product" ? (
                         <span
                             className="inline-flex items-center h-[16px] px-1.5 rounded-[3px] bg-bg-elevated border border-rule-subtle text-fg-muted font-mono text-[9px] font-semibold tracking-[0.1em] uppercase leading-none shrink-0"
-                            aria-label="Live · paid product"
+                            aria-label="Live product"
                         >
                             Live
                         </span>
@@ -119,12 +119,11 @@ export default function Work() {
         <section className="py-10" id="work">
             <EyebrowLine label="02 · Work" count={`${projects.length}`} />
             <p className="text-sm leading-[1.65] text-fg-muted tracking-[-0.005em] m-0 mb-[18px]">
-                Things I built end-to-end.{" "}
                 <span className="text-fg-subtle">
                     <span className="inline-flex items-center h-[14px] px-1 rounded-[3px] bg-bg-elevated border border-rule-subtle text-fg-muted font-mono text-[8.5px] font-semibold tracking-[0.1em] uppercase align-middle mx-0.5">
                         Live
                     </span>{" "}
-                    marks the ones people pay for.
+                    marks live products.
                 </span>
             </p>
 
