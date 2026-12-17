@@ -67,25 +67,26 @@
     }
 
     .dark {
-        /* Text is a soft white, not #fff: pure white on pure black glares. */
-        --bg: oklch(0 0 0);
-        --bg-elevated: oklch(0.13 0 0);
-        --bg-overlay: oklch(0.17 0 0);
-        --bg-inset: oklch(0.19 0 0);
+        /* A very dark grey page (about #0f0f0f) with soft white text: pure black with pure white
+           glared. Project tiles are a shade darker (#0a0a0a), so they read as set into the page. */
+        --bg: oklch(0.17 0 0);
+        --bg-elevated: oklch(0.21 0 0);
+        --bg-overlay: oklch(0.24 0 0);
+        --bg-inset: oklch(0.235 0 0);
 
-        --fg: oklch(0.84 0 0);
-        --fg-muted: oklch(0.64 0 0);
+        --fg: oklch(0.87 0 0);
+        --fg-muted: oklch(0.67 0 0);
         --fg-subtle: oklch(0.6 0 0);
-        --fg-faint: oklch(0.45 0 0);
-        --fg-ghost: oklch(0.3 0 0);
+        --fg-faint: oklch(0.47 0 0);
+        --fg-ghost: oklch(0.34 0 0);
 
-        --rule: oklch(0.28 0 0);
-        --rule-strong: oklch(0.45 0 0);
-        --rule-subtle: oklch(0.2 0 0);
+        --rule: oklch(0.31 0 0);
+        --rule-strong: oklch(0.46 0 0);
+        --rule-subtle: oklch(0.245 0 0);
 
-        --accent-ink: oklch(0.84 0 0);
-        --accent-soft: oklch(0.26 0 0);
-        --accent-fg: oklch(0 0 0);
+        --accent-ink: oklch(0.87 0 0);
+        --accent-soft: oklch(0.28 0 0);
+        --accent-fg: oklch(0.17 0 0);
 
         --destructive: oklch(0.5 0.18 25);
     }

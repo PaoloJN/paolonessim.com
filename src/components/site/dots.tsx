@@ -36,7 +36,9 @@ function Dots({
     return (
         <svg
             viewBox={`0 0 ${cols} ${rows.length * cellH}`}
-            className={className}
+            // Dark dots on a light page look thinner than light dots on a dark one, so light mode
+            // adds an outline of the same colour to fatten every dot a little.
+            className={`stroke-current [stroke-width:0.14] dark:[stroke-width:0] ${className ?? ""}`}
             fill="currentColor"
             aria-hidden
         >

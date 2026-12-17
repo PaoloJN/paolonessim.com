@@ -68,7 +68,7 @@ export default function Education() {
             <div>
                 <div>
                     <div className="flex items-baseline justify-between gap-4 max-[580px]:flex-col max-[580px]:gap-1">
-                        <h4 className="m-0 text-sm font-medium tracking-[-0.01em] text-fg">
+                        <h3 className="m-0 text-sm font-medium tracking-[-0.01em] text-fg">
                             {degree.title}{" "}
                             <span className="text-fg-muted font-normal">
                                 at{" "}
@@ -77,7 +77,7 @@ export default function Education() {
                                 </b>
                                 {degree.orgSuffix}
                             </span>
-                        </h4>
+                        </h3>
                         <span className="font-mono text-[11px] text-fg-subtle tracking-[0.02em] whitespace-nowrap">
                             {degree.when}
                         </span>

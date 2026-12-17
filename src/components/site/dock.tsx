@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { FileText, Mail, Search } from "lucide-react";
@@ -101,10 +101,13 @@ function Out({
 
 export default function Dock() {
     const { theme, setTheme, resolvedTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
+    // False on the server and during hydration, true after: the theme isn't known until then.
+    const mounted = useSyncExternalStore(
+        () => () => {},
+        () => true,
+        () => false,
+    );
     const [active, setActive] = useState("top");
-
-    useEffect(() => setMounted(true), []);
 
     // Highlight the section that currently crosses a line 40% down the window.
     useEffect(() => {

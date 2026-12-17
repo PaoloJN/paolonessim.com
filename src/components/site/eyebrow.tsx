@@ -6,9 +6,9 @@ type Props = {
 export default function EyebrowLine({ label, count }: Props) {
     return (
         <div className="flex items-center gap-3 mb-[18px] flex-nowrap">
-            <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
+            <h2 className="m-0 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
                 {label}
-            </span>
+            </h2>
             <span className="flex-1 h-px bg-rule-subtle" />
             {count ? (
                 <span className="font-mono text-[10.5px] text-fg-faint tracking-[0.06em] whitespace-nowrap">

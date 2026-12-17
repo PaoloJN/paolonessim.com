@@ -35,7 +35,10 @@ export async function generateMetadata({
     return {
         title: post.title,
         description: post.summary,
-        alternates: { canonical: `/writing/${post.slug}` },
+        alternates: {
+            canonical: `/writing/${post.slug}`,
+            types: { "application/rss+xml": "/feed.xml" },
+        },
         // Drafts are reachable by URL but stay out of search.
         ...(post.draft ? { robots: { index: false, follow: true } } : {}),
         openGraph: {

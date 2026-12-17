@@ -2,13 +2,14 @@ import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 
 export const proseComponents: MDXComponents = {
+    // The page title is the only h1, so a "#" inside a post renders as an h2.
     h1: ({ children, ...props }) => (
-        <h1
+        <h2
             className="font-serif italic font-normal text-[40px] max-[580px]:text-[32px] leading-[1.05] tracking-[-0.025em] mt-12 mb-4 text-fg"
             {...props}
         >
             {children}
-        </h1>
+        </h2>
     ),
     h2: ({ children, ...props }) => (
         <h2

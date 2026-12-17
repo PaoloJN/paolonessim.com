@@ -15,7 +15,7 @@ import CommandPalette from "@/components/site/command-palette";
 import Dock from "@/components/site/dock";
 
 export const metadata: Metadata = {
-    alternates: { canonical: "/" },
+    alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
     openGraph: {
         type: "profile",
         locale: "en_US",

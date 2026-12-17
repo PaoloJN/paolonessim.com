@@ -186,6 +186,8 @@ export default function Work() {
     useEffect(() => {
         const slug = new URLSearchParams(window.location.search).get("project");
         const item = shown.find((s) => s.p.slug === slug);
+        // The URL is only readable in the browser, so this has to happen after mount.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (item) setOpen(item);
     }, []);
 
@@ -212,7 +214,12 @@ export default function Work() {
                 ))}
             </ul>
 
-            <ProjectDialog item={open} onClose={() => setOpen(null)} />
+            <ProjectDialog
+                item={open}
+                items={shown}
+                onOpen={setOpen}
+                onClose={() => setOpen(null)}
+            />
         </section>
     );
 }

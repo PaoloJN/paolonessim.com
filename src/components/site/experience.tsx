@@ -15,7 +15,7 @@ export default function Experience() {
                             {r.when}
                         </div>
                         <div>
-                            <h4 className="m-0 text-sm font-medium tracking-[-0.01em] text-fg">
+                            <h3 className="m-0 text-sm font-medium tracking-[-0.01em] text-fg">
                                 {r.title}{" "}
                                 <span className="text-fg-muted font-normal">
                                     at{" "}
@@ -24,7 +24,7 @@ export default function Experience() {
                                     </b>
                                     {r.orgSuffix}
                                 </span>
-                            </h4>
+                            </h3>
                             <p className="mt-1 mb-0 text-fg-muted text-[13px] leading-[1.55]">
                                 {r.body}
                             </p>

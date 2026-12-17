@@ -8,7 +8,7 @@ import { getAllWritings, formatWritingDate } from "@/lib/writing";
 export const metadata: Metadata = {
     title: "Writing",
     description: "Notes from building. Mostly engineering-flavored.",
-    alternates: { canonical: "/writing" },
+    alternates: { canonical: "/writing", types: { "application/rss+xml": "/feed.xml" } },
 };
 
 export default function WritingIndexPage() {
