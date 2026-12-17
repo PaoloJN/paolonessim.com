@@ -52,9 +52,9 @@ export default async function OffTheClock() {
     const track = (await searchTrack(TRACK_QUERY)) ?? FALLBACK_TRACK;
 
     return (
-        <section className="py-10" id="off">
-            <EyebrowLine label="09 · Off the clock" />
-            <div className="grid grid-cols-1 gap-3 mt-3.5">
+        <section id="off">
+            <EyebrowLine label="04 · Off the clock" />
+            <div className="grid grid-cols-1 gap-3">
                 <a
                     href={track.url}
                     target="_blank"
@@ -63,11 +63,11 @@ export default async function OffTheClock() {
                 >
                     <AlbumArt track={track} />
                     <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-                        <span className="text-[13px] text-fg truncate">{track.name}</span>
-                        <span className="text-xs text-fg-muted truncate">
+                        <span className="text-sm text-fg truncate">{track.name}</span>
+                        <span className="text-[13px] text-fg-muted truncate">
                             {track.artist} · {track.album}
                         </span>
-                        <span className="flex justify-between items-center font-mono text-[10.5px] text-fg-subtle mt-0.5 gap-2">
+                        <span className="flex justify-between items-center font-mono text-[11px] tracking-[0.02em] text-fg-subtle mt-0.5 gap-2">
                             <span>Most replayed this month</span>
                             <span className="inline-flex items-center gap-1 text-fg-muted flex-none">
                                 <Bars />

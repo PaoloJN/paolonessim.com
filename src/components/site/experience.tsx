@@ -3,19 +3,19 @@ import EyebrowLine from "./eyebrow";
 
 export default function Experience() {
     return (
-        <section className="py-10" id="xp">
+        <section id="xp">
             <EyebrowLine label="03 · Experience" />
             <div className="flex flex-col">
                 {experience.map((r) => (
                     <div
-                        className="grid grid-cols-[132px_1fr] max-[580px]:grid-cols-1 gap-x-5 max-[580px]:gap-x-0 max-[580px]:gap-y-1 py-[14px] border-t border-dashed border-rule-subtle first:border-t-0 first:pt-1 items-baseline"
+                        className="grid grid-cols-[112px_1fr] max-[580px]:grid-cols-1 gap-x-5 max-[580px]:gap-y-1 py-4 border-t border-rule-subtle first:border-t-0 first:pt-0 items-baseline"
                         key={r.title + r.when}
                     >
-                        <div className="font-mono text-[11px] text-fg-subtle tracking-[0.02em] whitespace-nowrap pt-0.5">
+                        <div className="font-mono text-[11px] text-fg-subtle tracking-[0.02em] whitespace-nowrap">
                             {r.when}
                         </div>
                         <div>
-                            <h4 className="m-0 mb-0.5 text-sm font-medium tracking-[-0.01em] text-fg">
+                            <h4 className="m-0 text-sm font-medium tracking-[-0.01em] text-fg">
                                 {r.title}{" "}
                                 <span className="text-fg-muted font-normal">
                                     at{" "}
@@ -25,7 +25,7 @@ export default function Experience() {
                                     {r.orgSuffix}
                                 </span>
                             </h4>
-                            <p className="mt-1 mb-0 text-fg-muted text-[12.5px] leading-[1.5]">
+                            <p className="mt-1 mb-0 text-fg-muted text-[13px] leading-[1.55]">
                                 {r.body}
                             </p>
                         </div>

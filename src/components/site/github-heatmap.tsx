@@ -9,12 +9,13 @@ type Cell = DayCell | EmptyDay;
 export type HeatmapTheme = "ink" | "claude";
 
 export const HEATMAP_THEMES: Record<HeatmapTheme, string[]> = {
+    // Steps of the text colour, so the scale flips correctly between light and dark.
     ink: [
         "var(--bg-inset)",
-        "oklch(0.78 0.004 250)",
-        "oklch(0.54 0.004 250)",
-        "oklch(0.34 0.004 250)",
-        "oklch(0.18 0.004 250)",
+        "color-mix(in oklab, var(--fg) 28%, var(--bg-inset))",
+        "color-mix(in oklab, var(--fg) 52%, var(--bg-inset))",
+        "color-mix(in oklab, var(--fg) 76%, var(--bg-inset))",
+        "var(--fg)",
     ],
     claude: [
         "var(--bg-inset)",
@@ -95,10 +96,6 @@ export default function Heatmap({
     const containerRef = useRef<HTMLDivElement>(null);
     const [hover, setHover] = useState<Hover | null>(null);
 
-    const CELL = 12;
-    const GAP = 3;
-    const STRIDE = CELL + GAP;
-
     function onEnter(e: React.MouseEvent<HTMLDivElement>, day: DayCell) {
         const root = containerRef.current;
         if (!root) return;
@@ -113,13 +110,15 @@ export default function Heatmap({
 
     return (
         <div ref={containerRef} className="relative overflow-x-auto no-scrollbar">
-            <div className="inline-block min-w-[580px]" onMouseLeave={() => setHover(null)}>
-                <div className="flex pl-[28px] mb-1 h-[12px] relative">
+            {/* Weeks share the full width, so the whole year always fits the box. Below ~560px
+                the graph keeps its size and scrolls sideways instead of shrinking to dots. */}
+            <div className="min-w-[560px]" onMouseLeave={() => setHover(null)}>
+                <div className="relative ml-[27px] mb-1 h-[12px]">
                     {labels.map((l) => (
                         <span
                             key={l.idx}
                             className="absolute font-mono text-[9.5px] tracking-[0.04em] text-fg-subtle leading-none"
-                            style={{ left: 28 + l.idx * STRIDE }}
+                            style={{ left: `${(l.idx / weeks.length) * 100}%` }}
                         >
                             {l.label}
                         </span>
@@ -127,35 +126,29 @@ export default function Heatmap({
                 </div>
                 <div className="flex gap-[3px]">
                     <div
-                        className="flex flex-col gap-[3px] mr-1 font-mono text-[9.5px] tracking-[0.04em] text-fg-subtle leading-none w-[20px]"
+                        className="flex flex-col gap-[3px] w-[24px] shrink-0 font-mono text-[9.5px] tracking-[0.04em] text-fg-subtle leading-none"
                         aria-hidden
                     >
                         {Array.from({ length: 7 }).map((_, i) => {
                             const idx = [1, 3, 5].indexOf(i);
                             return (
-                                <span
-                                    key={i}
-                                    className="h-[12px] flex items-center"
-                                    style={{ visibility: idx === -1 ? "hidden" : "visible" }}
-                                >
+                                <span key={i} className="flex-1 flex items-center">
                                     {idx >= 0 ? DAYS[idx] : ""}
                                 </span>
                             );
                         })}
                     </div>
                     {weeks.map((week, i) => (
-                        <div key={i} className="flex flex-col gap-[3px]">
+                        <div key={i} className="flex-1 min-w-0 flex flex-col gap-[3px]">
                             {Array.from({ length: 7 }).map((_, j) => {
                                 const day = week[j];
                                 if (!day || day.date === "") {
-                                    return (
-                                        <div key={j} className="w-[12px] h-[12px] bg-transparent" />
-                                    );
+                                    return <div key={j} className="w-full aspect-square" />;
                                 }
                                 return (
                                     <div
                                         key={j}
-                                        className="w-[12px] h-[12px] rounded-[2px] border border-[color:color-mix(in_oklab,var(--fg)_4%,transparent)] transition-colors duration-150 hover:border-fg"
+                                        className="w-full aspect-square rounded-[2px] border border-[color:color-mix(in_oklab,var(--fg)_4%,transparent)] transition-colors duration-150 hover:border-fg"
                                         style={{ background: scale[day.level] ?? scale[0] }}
                                         onMouseEnter={(e) => onEnter(e, day)}
                                     />
@@ -181,10 +174,7 @@ export default function Heatmap({
                         <span className="opacity-70"> on </span>
                         <span>{FULL_DATE.format(new Date(hover.day.date))}</span>
                     </div>
-                    <span
-                        className="block w-2 h-2 rotate-45 bg-fg mx-auto -mt-1"
-                        aria-hidden
-                    />
+                    <span className="block w-2 h-2 rotate-45 bg-fg mx-auto -mt-1" aria-hidden />
                 </div>
             )}
         </div>

@@ -8,6 +8,7 @@ import { getAllWritings, formatWritingDate } from "@/lib/writing";
 export const metadata: Metadata = {
     title: "Writing",
     description: "Notes from building. Mostly engineering-flavored.",
+    alternates: { canonical: "/writing" },
 };
 
 export default function WritingIndexPage() {

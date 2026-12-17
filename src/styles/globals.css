@@ -12,24 +12,25 @@
         --font-sans: var(--font-geist-sans);
         --font-mono: var(--font-geist-mono);
 
-        --bg: oklch(0.992 0.002 250);
-        --bg-elevated: oklch(0.975 0.002 250);
-        --bg-overlay: oklch(0.955 0.003 250);
-        --bg-inset: oklch(0.945 0.003 250);
+        /* Pure black and white: every neutral has zero chroma, the page is #fff or #000. */
+        --bg: oklch(1 0 0);
+        --bg-elevated: oklch(0.975 0 0);
+        --bg-overlay: oklch(0.955 0 0);
+        --bg-inset: oklch(0.94 0 0);
 
-        --fg: oklch(0.165 0.004 250);
-        --fg-muted: oklch(0.42 0.004 250);
-        --fg-subtle: oklch(0.55 0.004 250);
-        --fg-faint: oklch(0.72 0.004 250);
-        --fg-ghost: oklch(0.83 0.003 250);
+        --fg: oklch(0 0 0);
+        --fg-muted: oklch(0.4 0 0);
+        --fg-subtle: oklch(0.54 0 0);
+        --fg-faint: oklch(0.72 0 0);
+        --fg-ghost: oklch(0.83 0 0);
 
-        --rule: oklch(0.86 0.003 250);
-        --rule-strong: oklch(0.72 0.004 250);
-        --rule-subtle: oklch(0.92 0.003 250);
+        --rule: oklch(0.86 0 0);
+        --rule-strong: oklch(0.72 0 0);
+        --rule-subtle: oklch(0.92 0 0);
 
-        --accent-ink: oklch(0.2 0.004 250);
-        --accent-soft: oklch(0.88 0.004 250);
-        --accent-fg: oklch(0.992 0.002 250);
+        --accent-ink: oklch(0 0 0);
+        --accent-soft: oklch(0.88 0 0);
+        --accent-fg: oklch(1 0 0);
 
         --success: oklch(0.72 0.15 155);
 
@@ -66,24 +67,25 @@
     }
 
     .dark {
-        --bg: oklch(0.16 0.005 250);
-        --bg-elevated: oklch(0.2 0.005 250);
-        --bg-overlay: oklch(0.23 0.005 250);
-        --bg-inset: oklch(0.24 0.005 250);
+        /* Text is a soft white, not #fff: pure white on pure black glares. */
+        --bg: oklch(0 0 0);
+        --bg-elevated: oklch(0.13 0 0);
+        --bg-overlay: oklch(0.17 0 0);
+        --bg-inset: oklch(0.19 0 0);
 
-        --fg: oklch(0.965 0.002 250);
-        --fg-muted: oklch(0.72 0.004 250);
-        --fg-subtle: oklch(0.6 0.004 250);
-        --fg-faint: oklch(0.45 0.004 250);
-        --fg-ghost: oklch(0.32 0.003 250);
+        --fg: oklch(0.84 0 0);
+        --fg-muted: oklch(0.64 0 0);
+        --fg-subtle: oklch(0.6 0 0);
+        --fg-faint: oklch(0.45 0 0);
+        --fg-ghost: oklch(0.3 0 0);
 
-        --rule: oklch(0.32 0.004 250);
-        --rule-strong: oklch(0.45 0.004 250);
-        --rule-subtle: oklch(0.26 0.003 250);
+        --rule: oklch(0.28 0 0);
+        --rule-strong: oklch(0.45 0 0);
+        --rule-subtle: oklch(0.2 0 0);
 
-        --accent-ink: oklch(0.92 0.004 250);
-        --accent-soft: oklch(0.28 0.004 250);
-        --accent-fg: oklch(0.16 0.002 250);
+        --accent-ink: oklch(0.84 0 0);
+        --accent-soft: oklch(0.26 0 0);
+        --accent-fg: oklch(0 0 0);
 
         --destructive: oklch(0.5 0.18 25);
     }
@@ -185,18 +187,3 @@
     }
 }
 
-/* ============ Grain overlay ============ */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.04;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.dark body::before {
-    opacity: 0.06;
-    mix-blend-mode: screen;
-}

@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
         rules: [
             {
                 userAgent: "*",
-                allow: "/",
+                // /api/og is the share image; X and Facebook obey robots.txt when fetching it.
+                allow: ["/", "/api/og"],
                 disallow: ["/api/"],
             },
         ],

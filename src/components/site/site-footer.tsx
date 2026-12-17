@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import LogoArt from "./logo-art";
 
 function PinIcon() {
     return (
@@ -23,15 +24,7 @@ export default function SiteFooter() {
     const year = new Date().getUTCFullYear();
     return (
         <footer>
-            <div
-                className="text-center font-serif italic font-normal text-[76px] leading-none text-fg tracking-[-0.03em] mt-8 mb-2.5 select-none"
-                aria-hidden
-            >
-                Paolo
-                <span className="text-accent-ink not-italic font-mono font-normal text-[0.5em] align-[0.5em] ml-0.5">
-                    .
-                </span>
-            </div>
+            <LogoArt className="mx-auto mt-6 mb-5" />
             <div className="text-center font-mono text-[11px] text-fg-subtle tracking-[0.16em] uppercase mb-3.5">
                 Model <span className="text-fg-faint mx-1.5">·</span> Build{" "}
                 <span className="text-fg-faint mx-1.5">·</span> Iterate
@@ -64,7 +57,7 @@ export default function SiteFooter() {
                     <Link
                         href={siteConfig.links.github}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="me noopener noreferrer"
                         className="text-fg-muted py-0.5 border-b border-transparent hover:text-fg hover:border-rule-strong"
                     >
                         GitHub
@@ -73,7 +66,7 @@ export default function SiteFooter() {
                     <Link
                         href={siteConfig.links.linkedin}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="me noopener noreferrer"
                         className="text-fg-muted py-0.5 border-b border-transparent hover:text-fg hover:border-rule-strong"
                     >
                         LinkedIn
@@ -82,7 +75,7 @@ export default function SiteFooter() {
                     <Link
                         href={siteConfig.links.twitter}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="me noopener noreferrer"
                         className="text-fg-muted py-0.5 border-b border-transparent hover:text-fg hover:border-rule-strong"
                     >
                         X

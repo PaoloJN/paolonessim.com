@@ -37,7 +37,7 @@ src/
   app/                 routes (page.tsx is the whole homepage)
   components/site/     section components — hero, work, writing, etc.
   content/             projects.ts, bookmarks.ts, experience.ts, writing/*.mdx
-  lib/                 spotify.ts, github.ts, writing.ts
+  lib/                 spotify.ts, heatmap.ts, writing.ts
   styles/globals.css   theme tokens + base styles
 public/
   projects/<slug>/     logo + optional preview asset per project

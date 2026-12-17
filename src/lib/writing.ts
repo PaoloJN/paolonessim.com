@@ -83,8 +83,8 @@ export function getAllSlugs(): string[] {
 export function formatWritingDate(iso: string): string {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    const dd = String(d.getUTCDate()).padStart(2, "0");
-    const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+    // Same "Mon 'YY" format the Work list uses
+    const mon = d.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
     const yy = String(d.getUTCFullYear()).slice(-2);
-    return `${dd} / ${mm} / ${yy}`;
+    return `${mon} '${yy}`;
 }

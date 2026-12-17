@@ -1,7 +1,9 @@
-import { fetchGithubContributions } from "@/lib/heatmap";
+import { fetchGithubContributions, type Contributions } from "@/lib/heatmap";
+import claude from "@/content/claude-activity.json";
 import ActivityClient from "./activity-client";
 
 export default async function Activity() {
-    const data = await fetchGithubContributions("paolojn");
-    return <ActivityClient data={data} />;
+    const github = await fetchGithubContributions("paolojn");
+    // Claude Code numbers come from scripts/claude-activity.py (per-day prompt counts).
+    return <ActivityClient github={github} claude={claude as Contributions} />;
 }

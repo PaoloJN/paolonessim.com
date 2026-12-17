@@ -32,33 +32,35 @@ function ClaudeIcon() {
 
 type Source = "github" | "claude";
 
-export default function ActivityClient({ data }: { data: Contributions }) {
+export default function ActivityClient({
+    github,
+    claude,
+}: {
+    github: Contributions;
+    claude: Contributions;
+}) {
+    const [source, setSource] = useState<Source>("github");
+    const data = source === "github" ? github : claude;
+
     const YEARS = useMemo(() => {
         const fromData = listYears(data);
-        if (fromData.length) return fromData;
-        const now = new Date().getUTCFullYear();
-        return [String(now), String(now - 1), String(now - 2)];
+        return fromData.length ? fromData : [String(new Date().getUTCFullYear())];
     }, [data]);
 
-    const [source, setSource] = useState<Source>("github");
-    const [year, setYear] = useState<string>(YEARS[0]);
+    const [picked, setPicked] = useState<string | null>(null);
+    // Fall back to the newest year when the picked one has no data for this source.
+    const year = picked && YEARS.includes(picked) ? picked : YEARS[0];
 
     const days = useMemo(() => yearDays(data, year), [data, year]);
     const total = useMemo(() => totalCount(days), [days]);
-    const unit =
-        source === "github"
-            ? total === 1
-                ? "contribution"
-                : "contributions"
-            : total === 1
-              ? "session"
-              : "Claude Code sessions";
+    const noun = source === "github" ? "contribution" : "prompt";
+    const unit = `${noun}${total === 1 ? "" : "s"}${source === "claude" ? " to Claude Code" : ""}`;
 
     const theme: HeatmapTheme = source === "github" ? "ink" : "claude";
 
     return (
-        <section className="py-10" id="activity">
-            <EyebrowLine label="04 · Activity" />
+        <section id="activity">
+            <EyebrowLine label="01 · Activity" />
             <div className="flex flex-nowrap items-center gap-3 w-full mb-3">
                 <Tabs
                     value={source}
@@ -79,7 +81,7 @@ export default function ActivityClient({ data }: { data: Contributions }) {
 
                 <div className="inline-flex items-center gap-2 ml-auto flex-shrink-0 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-subtle">
                     <span className="leading-none">Year</span>
-                    <Select value={year} onValueChange={setYear}>
+                    <Select value={year} onValueChange={setPicked}>
                         <SelectTrigger className="font-mono text-[11px] font-medium tracking-[0.02em] h-[26px] px-2 text-fg bg-bg border border-rule-subtle rounded-sm min-w-[72px]">
                             <SelectValue />
                         </SelectTrigger>
@@ -95,16 +97,12 @@ export default function ActivityClient({ data }: { data: Contributions }) {
             </div>
 
             <div className="border border-rule-subtle rounded-md bg-bg-elevated px-3.5 py-3.5">
-                <Heatmap
-                    days={days}
-                    theme={theme}
-                    unit={source === "github" ? "contribution" : "session"}
-                />
+                <Heatmap days={days} theme={theme} unit={noun} />
             </div>
 
-            <div className="flex justify-between items-center mt-2 font-mono text-[10.5px] text-fg-subtle tracking-[0.04em]">
+            <div className="flex justify-between items-center mt-2 font-mono text-[11px] text-fg-subtle tracking-[0.02em]">
                 <span>
-                    {total} {unit} in {year}
+                    {total.toLocaleString("en-US")} {unit} in {year}
                 </span>
                 <span className="flex items-center gap-1.5">
                     less

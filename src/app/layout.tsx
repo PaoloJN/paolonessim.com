@@ -25,28 +25,36 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-    metadataBase: new URL("https://paolonessim.com"),
+    metadataBase: new URL(siteConfig.url),
     title: {
-        default: siteConfig.fullName,
+        default: siteConfig.title,
         template: `%s · ${siteConfig.fullName}`,
     },
     description: siteConfig.description,
+    applicationName: siteConfig.fullName,
+    authors: [{ name: siteConfig.fullName, url: siteConfig.url }],
     creator: siteConfig.fullName,
+    publisher: siteConfig.fullName,
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+        },
+    },
     openGraph: {
         type: "website",
         locale: "en_US",
-        url: siteConfig.url,
-        title: siteConfig.fullName,
-        description: siteConfig.description,
         siteName: siteConfig.fullName,
         images: [{ url: siteConfig.ogImage, width: 1200, height: 600, alt: siteConfig.fullName }],
     },
     twitter: {
         card: "summary_large_image",
-        title: siteConfig.fullName,
-        description: siteConfig.description,
-        images: [siteConfig.ogImage],
-        creator: "@paolojn",
+        creator: "@PaoloJNN",
     },
     icons: {
         icon: "/favicon.ico",
@@ -56,8 +64,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
     colorScheme: "light dark",
     themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#FAFAF7" },
-        { media: "(prefers-color-scheme: dark)", color: "#0E0E0C" },
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#000000" },
     ],
 };
 
@@ -76,7 +84,7 @@ export default function RootLayout({
                 <body>
                     <ThemeProvider
                         attribute="class"
-                        defaultTheme="light"
+                        defaultTheme="dark"
                         enableSystem
                         disableTransitionOnChange
                     >

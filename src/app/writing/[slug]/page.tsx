@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 
+import { siteConfig } from "@/config/site";
+import JsonLd from "@/components/site/json-ld";
 import StatusBar from "@/components/site/status-bar";
 import Dock from "@/components/site/dock";
 import { proseComponents } from "@/components/mdx/prose-components";
@@ -33,11 +35,18 @@ export async function generateMetadata({
     return {
         title: post.title,
         description: post.summary,
+        alternates: { canonical: `/writing/${post.slug}` },
+        // Drafts are reachable by URL but stay out of search.
+        ...(post.draft ? { robots: { index: false, follow: true } } : {}),
         openGraph: {
             title: post.title,
             description: post.summary,
             type: "article",
+            url: `/writing/${post.slug}`,
+            siteName: siteConfig.fullName,
             publishedTime: post.date,
+            authors: [siteConfig.fullName],
+            images: [{ url: siteConfig.ogImage, width: 1200, height: 600, alt: siteConfig.fullName }],
         },
     };
 }
@@ -61,6 +70,18 @@ export default async function WritingPostPage({
             <StatusBar />
             <Dock />
             <main className="mx-auto max-w-[760px] px-6">
+                <JsonLd
+                    data={{
+                        "@context": "https://schema.org",
+                        "@type": "BlogPosting",
+                        headline: post.title,
+                        description: post.summary,
+                        datePublished: post.date,
+                        url: `${siteConfig.url}/writing/${post.slug}`,
+                        mainEntityOfPage: `${siteConfig.url}/writing/${post.slug}`,
+                        author: { "@id": `${siteConfig.url}/#person` },
+                    }}
+                />
                 <article className="pt-14 pb-20">
                     <p className="font-mono text-[11px] tracking-[0.04em] text-fg-subtle mb-8">
                         <Link

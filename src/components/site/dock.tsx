@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
+import { FileText, Mail, Search } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 function ThemeIcon({ dark }: { dark: boolean }) {
@@ -45,65 +46,150 @@ function LinkedInIcon() {
     );
 }
 
-const btn =
-    "inline-flex items-center justify-center w-7 h-7 rounded-[4px] text-fg-subtle hover:text-fg hover:bg-bg-elevated transition-colors duration-150";
+/**
+ * Side rail: section ticks, outside links, search and the theme toggle. It stays put while the
+ * page scrolls, and is kept quiet (no box, dimmed until hovered) so it does not compete with the page. On wide screens it is a vertical strip left of the content column; when there is
+ * no room beside the column it becomes a short bar at the bottom, without the section links.
+ */
+const SECTIONS = [
+    { id: "top", n: "00", label: "About" },
+    { id: "activity", n: "01", label: "Activity" },
+    { id: "work", n: "02", label: "Work" },
+    { id: "xp", n: "03", label: "Experience" },
+    { id: "off", n: "04", label: "Off the clock" },
+];
+
+const item =
+    "group relative inline-flex items-center justify-center w-7 h-7 min-[960px]:h-[26px] rounded-[4px] text-fg-subtle hover:text-fg hover:bg-bg-elevated transition-colors duration-150";
+const sep =
+    "bg-rule-subtle min-[960px]:w-3.5 min-[960px]:h-px min-[960px]:my-2 w-px h-3.5 mx-[3px] min-[960px]:mx-0";
+
+/** Label that appears beside an item on hover or keyboard focus (side rail only). */
+function Tip({ children }: { children: React.ReactNode }) {
+    return (
+        <span
+            className="pointer-events-none absolute left-full ml-2.5 px-2 py-1 rounded-[4px] bg-fg text-bg font-mono text-[10.5px] tracking-[0.02em] whitespace-nowrap opacity-0 -translate-x-1 transition-[opacity,transform] duration-150 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 max-[959px]:hidden"
+            aria-hidden
+        >
+            {children}
+        </span>
+    );
+}
+
+function Out({
+    href,
+    label,
+    children,
+}: {
+    href: string;
+    label: string;
+    children: React.ReactNode;
+}) {
+    return (
+        <Link
+            href={href}
+            target={href.startsWith("http") ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            aria-label={label}
+            className={item}
+        >
+            {children}
+            <Tip>{label}</Tip>
+        </Link>
+    );
+}
 
 export default function Dock() {
     const { theme, setTheme, resolvedTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
+    const [active, setActive] = useState("top");
 
     useEffect(() => setMounted(true), []);
 
-    const current = mounted ? (theme === "system" ? resolvedTheme : theme) : "light";
+    // Highlight the section that currently crosses a line 40% down the window.
+    useEffect(() => {
+        const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(
+            (el): el is HTMLElement => el !== null,
+        );
+        const io = new IntersectionObserver(
+            (entries) => {
+                for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+            },
+            { rootMargin: "-40% 0px -60% 0px" },
+        );
+        els.forEach((el) => io.observe(el));
+        return () => io.disconnect();
+    }, []);
+
+    const current = mounted ? (theme === "system" ? resolvedTheme : theme) : "dark";
     const next = current === "dark" ? "light" : "dark";
 
     return (
         <nav
-            aria-label="Quick links"
-            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-[2px] p-[3px] rounded-[var(--radius-md)] border border-rule-subtle bg-[color:color-mix(in_oklab,var(--bg)_78%,transparent)] backdrop-blur-[14px] shadow-[0_2px_6px_rgb(0_0_0/0.04)]"
+            aria-label="Site"
+            className="group/rail fixed z-40 flex items-center gap-[2px] p-[3px] rounded-[var(--radius-md)] bottom-5 left-1/2 -translate-x-1/2 max-[959px]:border max-[959px]:border-rule-subtle max-[959px]:bg-[color:color-mix(in_oklab,var(--bg)_78%,transparent)] max-[959px]:backdrop-blur-[14px] min-[960px]:bottom-auto min-[960px]:top-1/2 min-[960px]:left-[calc(50%-380px-72px)] min-[960px]:translate-x-0 min-[960px]:-translate-y-1/2 min-[960px]:flex-col min-[960px]:gap-0 min-[960px]:opacity-60 min-[960px]:hover:opacity-100 min-[960px]:focus-within:opacity-100 min-[960px]:transition-opacity min-[960px]:duration-200"
         >
+            {SECTIONS.map((s) => (
+                <a
+                    key={s.id}
+                    href={`#${s.id}`}
+                    aria-label={s.label}
+                    aria-current={active === s.id ? "true" : undefined}
+                    className="group relative flex items-center justify-center w-7 h-[18px] max-[959px]:hidden"
+                >
+                    {/* A tick per section; the one being read is longer and brighter. */}
+                    <span
+                        className={`h-px transition-[width,background-color] duration-200 ease-editorial group-hover:w-4 group-hover:bg-fg ${
+                            active === s.id ? "w-4 bg-fg" : "w-2 bg-fg-faint"
+                        }`}
+                    />
+                    <Tip>
+                        {s.n} · {s.label}
+                    </Tip>
+                </a>
+            ))}
+
+            <span className={`${sep} max-[959px]:hidden`} aria-hidden />
+
+            <Out href={siteConfig.links.github} label="GitHub">
+                <GhIcon />
+            </Out>
+            <Out href={siteConfig.links.twitter} label="X">
+                <XIcon />
+            </Out>
+            <Out href={siteConfig.links.linkedin} label="LinkedIn">
+                <LinkedInIcon />
+            </Out>
+            <Out href={siteConfig.links.email} label="Email">
+                <Mail size={13} strokeWidth={1.75} aria-hidden />
+            </Out>
+            <Out href={siteConfig.links.resume} label="Résumé">
+                <FileText size={13} strokeWidth={1.75} aria-hidden />
+            </Out>
+
+            <span className={sep} aria-hidden />
+
+            <button
+                type="button"
+                // The command palette listens for this shortcut on the window.
+                onClick={() =>
+                    window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }))
+                }
+                className={item}
+                aria-label="Search everything"
+            >
+                <Search size={13} strokeWidth={1.75} aria-hidden />
+                <Tip>Search · ⌘K</Tip>
+            </button>
             <button
                 type="button"
                 onClick={() => setTheme(next)}
-                className={btn}
+                className={item}
                 aria-label={`Switch to ${next} mode`}
-                title={`Switch to ${next} mode`}
             >
                 <ThemeIcon dark={mounted && current === "dark"} />
+                <Tip>{next === "dark" ? "Dark mode" : "Light mode"}</Tip>
             </button>
-
-            <span className="w-px h-3.5 bg-rule-subtle mx-[3px]" aria-hidden />
-
-            <Link
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                title="GitHub"
-                className={btn}
-            >
-                <GhIcon />
-            </Link>
-            <Link
-                href={siteConfig.links.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X"
-                title="X"
-                className={btn}
-            >
-                <XIcon />
-            </Link>
-            <Link
-                href={siteConfig.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-                className={btn}
-            >
-                <LinkedInIcon />
-            </Link>
         </nav>
     );
 }

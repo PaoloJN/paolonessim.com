@@ -1,25 +1,30 @@
 import Clock from "./clock";
 import { siteConfig } from "@/config/site";
 
+/** Thin bar that stays at the top: name on the left (back to top), place and local time on the right. */
 export default function StatusBar() {
     return (
-        <header className="sticky top-0 z-50 h-9 grid grid-cols-[auto_1fr_auto] max-[580px]:grid-cols-[1fr_auto] items-center gap-4 max-[580px]:gap-3 px-5 max-[580px]:px-4 bg-[color:color-mix(in_oklab,var(--bg)_78%,transparent)] backdrop-blur-[14px] border-b border-rule-subtle font-mono text-[11px] max-[580px]:text-[10.5px] text-fg-subtle tracking-[0.02em]">
-            <div className="flex items-center gap-3.5 flex-shrink-0 max-[580px]:hidden">
-                <span>EST. 2023</span>
-                <span className="text-fg-faint">·</span>
-                <span>v1.0 · May &apos;26</span>
-            </div>
-            <div className="flex items-center gap-2 text-fg-muted justify-center max-[580px]:justify-start">
-                <span
-                    className="w-1.5 h-1.5 rounded-full bg-fg-muted inline-block animate-pulse-soft"
-                    aria-hidden
-                />
-                <span>
+        <header className="sticky top-0 z-50 h-10 flex items-center justify-between gap-4 px-5 max-[580px]:px-4 bg-bg font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg-subtle">
+            <a
+                href="#top"
+                className="inline-flex items-center gap-2.5 text-fg-muted hover:text-fg transition-colors duration-150"
+            >
+                {/* Three dots, big to small: a nod to the dot art in the header. */}
+                <span className="inline-flex items-center gap-[3px]" aria-hidden>
+                    <span className="w-[5px] h-[5px] rounded-full bg-fg" />
+                    <span className="w-[3px] h-[3px] rounded-full bg-fg-subtle" />
+                    <span className="w-[2px] h-[2px] rounded-full bg-fg-faint" />
+                </span>
+                {siteConfig.fullName}
+            </a>
+            <div className="flex items-center gap-2.5">
+                <span className="max-[580px]:hidden">{siteConfig.location.city}</span>
+                <span className="text-fg-ghost max-[580px]:hidden" aria-hidden>
+                    /
+                </span>
+                <span className="text-fg-muted tabular-nums">
                     <Clock tz={siteConfig.location.timezone} />
                 </span>
-            </div>
-            <div className="flex items-center gap-3.5 flex-shrink-0 justify-end">
-                <span>{siteConfig.location.city}</span>
             </div>
         </header>
     );

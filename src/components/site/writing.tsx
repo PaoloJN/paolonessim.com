@@ -8,24 +8,24 @@ export default function Writing() {
     const hasMore = all.length > writings.length;
 
     return (
-        <section className="py-10" id="writing">
-            <EyebrowLine label="07 · Writing" count={`${all.length}`} />
+        <section id="writing">
+            <EyebrowLine label="04 · Writing" count={`${all.length}`} />
             {writings.length === 0 ? (
-                <p className="text-sm text-fg-subtle tracking-[-0.005em] italic font-serif border-t border-rule-subtle pt-5">
+                <p className="m-0 text-[13px] text-fg-subtle">
                     Nothing published yet. Drafts in progress.
                 </p>
             ) : (
-                <ul className="group/list list-none m-0 p-0 border-t border-rule-subtle">
+                <ul className="group/list list-none m-0 p-0">
                     {writings.map((w) => (
                         <li
                             key={w.slug}
-                            className="group/row relative border-b border-rule-subtle"
+                            className="group/row relative border-t border-rule-subtle first:border-t-0"
                         >
                             <Link
                                 href={`/writing/${w.slug}`}
-                                className="grid grid-cols-[96px_1fr_auto_18px] max-[580px]:grid-cols-[1fr_auto_18px] gap-x-5 max-[580px]:gap-x-3 items-baseline py-4 max-[580px]:py-3.5 px-1 max-[580px]:px-0 transition-[padding] duration-200 ease-editorial hover:pl-2.5"
+                                className="grid grid-cols-[112px_1fr_auto_18px] max-[580px]:grid-cols-[1fr_auto_18px] gap-x-5 max-[580px]:gap-x-3 items-baseline py-4 group-first/row:pt-0 transition-[padding] duration-200 ease-editorial hover:pl-2.5"
                             >
-                                <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-faint max-[580px]:hidden transition-colors duration-200 ease-editorial group-hover/list:text-fg-ghost group-hover/row:!text-fg-subtle">
+                                <span className="font-mono text-[11px] tracking-[0.02em] text-fg-subtle max-[580px]:hidden transition-colors duration-200 ease-editorial group-hover/list:text-fg-ghost group-hover/row:!text-fg-subtle">
                                     {formatWritingDate(w.date)}
                                 </span>
 
@@ -33,7 +33,7 @@ export default function Writing() {
                                     {w.title}
                                 </span>
 
-                                <span className="font-mono text-[10.5px] tracking-[0.04em] text-fg-subtle whitespace-nowrap transition-colors duration-200 ease-editorial group-hover/list:text-fg-ghost group-hover/row:!text-fg-muted">
+                                <span className="font-mono text-[11px] tracking-[0.02em] text-fg-subtle whitespace-nowrap transition-colors duration-200 ease-editorial group-hover/list:text-fg-ghost group-hover/row:!text-fg-muted">
                                     {w.readMinutes} min
                                 </span>
 
@@ -53,7 +53,7 @@ export default function Writing() {
                 <div className="mt-4">
                     <Link
                         href="/writing"
-                        className="group inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.04em] text-fg-subtle hover:text-fg transition-colors duration-150"
+                        className="group inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.02em] text-fg-subtle hover:text-fg transition-colors duration-150"
                     >
                         <span>All writing</span>
                         <span

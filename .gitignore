@@ -48,3 +48,6 @@ delete/
 bun.lockb
 design/
 examples/
+# source media for project assets (large, not deployed)
+media/raw/
+.next-check/

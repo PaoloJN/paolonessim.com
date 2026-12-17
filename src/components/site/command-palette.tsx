@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/content/projects";
-import { bookmarks } from "@/content/bookmarks";
 import {
     CommandDialog,
     CommandEmpty,
@@ -18,10 +17,6 @@ const NAV: { id: string; label: string }[] = [
     { id: "work", label: "Selected work" },
     { id: "xp", label: "Experience" },
     { id: "activity", label: "Activity" },
-    { id: "edu", label: "Education" },
-    { id: "uses", label: "Stack & uses" },
-    { id: "writing", label: "Writing" },
-    { id: "bm", label: "Bookmarks" },
     { id: "off", label: "Off the clock" },
 ];
 
@@ -128,19 +123,6 @@ export default function CommandPalette() {
                                 <CommandShortcut>{p.tagline}</CommandShortcut>
                             </CommandItem>
                         ))}
-                </CommandGroup>
-
-                <CommandGroup heading="Bookmarks">
-                    {bookmarks.map((b) => (
-                        <CommandItem
-                            key={b.domain}
-                            value={`bookmark ${b.domain} ${b.tag} ${b.note}`}
-                            onSelect={() => openHref(b.href)}
-                        >
-                            <span>{b.domain}</span>
-                            <CommandShortcut>{b.tag}</CommandShortcut>
-                        </CommandItem>
-                    ))}
                 </CommandGroup>
             </CommandList>
         </CommandDialog>
