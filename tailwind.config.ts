@@ -4,7 +4,8 @@ import type { Config } from "tailwindcss";
 import plugin from "tailwindcss/plugin";
 
 export default {
-    darkMode: ["class"],
+    // `dark:` applies in every light-on-dark theme, not only the one called "dark".
+    darkMode: ["variant", "&:is(.dark *, .blueprint *, .solder *, .phosphor *)"],
     content: [
         "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
         "./src/components/**/*.{js,ts,jsx,tsx,mdx}",

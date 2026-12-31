@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTheme } from "next-themes";
 import { siteConfig } from "@/config/site";
+import { themes } from "@/config/themes";
 import { projects } from "@/content/projects";
 import {
     CommandDialog,
@@ -22,6 +24,7 @@ const NAV: { id: string; label: string }[] = [
 
 export default function CommandPalette() {
     const [open, setOpen] = useState(false);
+    const { theme, setTheme } = useTheme();
 
     useEffect(() => {
         function onKey(e: KeyboardEvent) {
@@ -69,6 +72,19 @@ export default function CommandPalette() {
                             onSelect={() => scrollTo(n.id)}
                         >
                             <span>{n.label}</span>
+                        </CommandItem>
+                    ))}
+                </CommandGroup>
+
+                <CommandGroup heading="Theme">
+                    {themes.map((t) => (
+                        <CommandItem
+                            key={t.id}
+                            value={`theme ${t.label}`}
+                            onSelect={() => setTheme(t.id)}
+                        >
+                            <span>{t.label}</span>
+                            {theme === t.id ? <CommandShortcut>Current</CommandShortcut> : null}
                         </CommandItem>
                     ))}
                 </CommandGroup>

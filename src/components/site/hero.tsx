@@ -1,13 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { projects } from "@/content/projects";
 import { siteConfig } from "@/config/site";
 import { DotBanner, DotText } from "./dots";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { editorialTabsList, editorialTabsTrigger } from "./tabs-style";
-
-const href = (slug: string) => projects.find((p) => p.slug === slug)?.href ?? "#";
 
 const link =
     "text-fg border-b border-dotted border-rule-strong hover:border-fg transition-colors duration-150";
@@ -15,14 +12,6 @@ const para =
     "m-0 mt-4 text-base leading-[1.6] text-fg-muted tracking-[-0.005em] [text-wrap:pretty]";
 const kbd =
     "inline-flex items-center justify-center min-w-[18px] h-[19px] px-[5px] font-mono text-[11px] font-medium rounded-[4px] bg-bg-elevated border border-rule-subtle text-fg-muted align-middle";
-
-function Ext({ slug, children }: { slug: string; children: React.ReactNode }) {
-    return (
-        <a href={href(slug)} target="_blank" rel="noopener noreferrer" className={link}>
-            {children}
-        </a>
-    );
-}
 
 export default function Hero() {
     const [long, setLong] = useState(false);
@@ -72,29 +61,28 @@ export default function Hero() {
                 I&apos;m a computer engineering student and I build hardware. I design circuit
                 boards, write the firmware that runs on them, and build the apps that talk to them.
             </p>
-            <p className={para}>
-                I want to take things apart until I understand them, build what I can&apos;t find
-                anywhere else, and make something real enough that I never have to shout about it.
+            {/* The short version of the story. The Long tab tells it in full instead. */}
+            <p className={para} hidden={long}>
+                I got into building things in high school because I was bored, and I never really
+                stopped. I started college in computer science and switched to hardware.
             </p>
 
             {/* Always in the HTML so crawlers can read it; only shown on the Long tab. */}
             <div hidden={!long}>
                 <p className={para}>
-                    The first board I ever designed is a{" "}
-                    <Ext slug="openchess">chessboard with 64 sensors</Ext> that knows where every
-                    piece is. It worked the first time I powered it on. I spent a year doing
-                    hardware research at the University of Maryland on a robot that plays chess.
+                    I started building things in high school because I was bored. It was a way out
+                    of class, and I never really stopped.
                 </p>
                 <p className={para}>
-                    Not everything gets built. I took an{" "}
-                    <Ext slug="sensei-puck">underwater sensor</Ext> to a finished 4-layer board
-                    design, then stopped before ordering it and wrote down why.
+                    I started with software and later switched to hardware. I use AI a lot now, and
+                    it has changed how I work and how I think about most things.
                 </p>
                 <p className={para}>
-                    I also make software, like a{" "}
-                    <Ext slug="satgaze">live 3D map of 24,000 satellites</Ext>, a{" "}
-                    <Ext slug="recap">Chrome extension with 670 stars</Ext> on GitHub, and{" "}
-                    <Ext slug="snipprompt">a small product with paying subscribers</Ext>.
+                    I rarely feel like I&apos;ve done enough. There&apos;s always something else I
+                    want to make, and I&apos;ve learned to stop the ones that aren&apos;t working.
+                </p>
+                <p className={para}>
+                    Most of my free time goes to sim racing, or riding when it&apos;s nice out.
                 </p>
             </div>
 

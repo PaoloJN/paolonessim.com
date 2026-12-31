@@ -92,6 +92,108 @@
     }
 }
 
+/* Extra themes. Each one only redefines the colour tokens; the ids match config/themes.ts.
+   They sit outside @layer on purpose: Tailwind drops layered rules whose class name it
+   cannot find in a component file, and these names only appear in config. */
+
+/* Blueprint: a drafting sheet. Deep navy, pale blue ink. */
+.blueprint {
+    color-scheme: dark;
+    --bg: oklch(0.24 0.06 258);
+    --bg-elevated: oklch(0.28 0.065 258);
+    --bg-overlay: oklch(0.31 0.07 258);
+    --bg-inset: oklch(0.3 0.068 258);
+
+    --fg: oklch(0.93 0.03 240);
+    --fg-muted: oklch(0.79 0.05 245);
+    --fg-subtle: oklch(0.69 0.06 248);
+    --fg-faint: oklch(0.54 0.07 252);
+    --fg-ghost: oklch(0.41 0.07 255);
+
+    --rule: oklch(0.4 0.07 255);
+    --rule-strong: oklch(0.55 0.08 250);
+    --rule-subtle: oklch(0.32 0.065 258);
+
+    --accent-ink: oklch(0.93 0.03 240);
+    --accent-soft: oklch(0.34 0.07 258);
+    --accent-fg: oklch(0.24 0.06 258);
+
+    --destructive: oklch(0.62 0.18 25);
+}
+
+/* Solder mask: PCB green with gold, like an ENIG board. */
+.solder {
+    color-scheme: dark;
+    --bg: oklch(0.22 0.045 158);
+    --bg-elevated: oklch(0.26 0.05 158);
+    --bg-overlay: oklch(0.29 0.052 158);
+    --bg-inset: oklch(0.28 0.05 158);
+
+    --fg: oklch(0.92 0.03 100);
+    --fg-muted: oklch(0.77 0.04 130);
+    --fg-subtle: oklch(0.67 0.045 140);
+    --fg-faint: oklch(0.51 0.05 150);
+    --fg-ghost: oklch(0.38 0.05 155);
+
+    --rule: oklch(0.37 0.05 155);
+    --rule-strong: oklch(0.52 0.06 150);
+    --rule-subtle: oklch(0.29 0.048 158);
+
+    --accent-ink: oklch(0.82 0.13 88);
+    --accent-soft: oklch(0.32 0.06 120);
+    --accent-fg: oklch(0.22 0.045 158);
+
+    --destructive: oklch(0.62 0.18 25);
+}
+
+/* Phosphor: an old green terminal. */
+.phosphor {
+    color-scheme: dark;
+    --bg: oklch(0.13 0.01 145);
+    --bg-elevated: oklch(0.17 0.015 145);
+    --bg-overlay: oklch(0.2 0.02 145);
+    --bg-inset: oklch(0.19 0.018 145);
+
+    --fg: oklch(0.86 0.2 145);
+    --fg-muted: oklch(0.71 0.16 145);
+    --fg-subtle: oklch(0.61 0.13 145);
+    --fg-faint: oklch(0.45 0.09 145);
+    --fg-ghost: oklch(0.31 0.06 145);
+
+    --rule: oklch(0.3 0.06 145);
+    --rule-strong: oklch(0.45 0.09 145);
+    --rule-subtle: oklch(0.22 0.035 145);
+
+    --accent-ink: oklch(0.86 0.2 145);
+    --accent-soft: oklch(0.26 0.05 145);
+    --accent-fg: oklch(0.13 0.01 145);
+
+    --destructive: oklch(0.62 0.18 25);
+}
+
+/* Paper: a warm, softer light mode. Off-white page, dark brown ink. */
+.paper {
+    color-scheme: light;
+    --bg: oklch(0.965 0.012 85);
+    --bg-elevated: oklch(0.94 0.015 85);
+    --bg-overlay: oklch(0.92 0.017 85);
+    --bg-inset: oklch(0.905 0.018 85);
+
+    --fg: oklch(0.25 0.03 55);
+    --fg-muted: oklch(0.42 0.03 60);
+    --fg-subtle: oklch(0.54 0.03 65);
+    --fg-faint: oklch(0.7 0.025 75);
+    --fg-ghost: oklch(0.82 0.02 80);
+
+    --rule: oklch(0.85 0.02 80);
+    --rule-strong: oklch(0.7 0.025 75);
+    --rule-subtle: oklch(0.91 0.016 85);
+
+    --accent-ink: oklch(0.25 0.03 55);
+    --accent-soft: oklch(0.88 0.02 80);
+    --accent-fg: oklch(0.965 0.012 85);
+}
+
 @layer base {
     * {
         box-sizing: border-box;

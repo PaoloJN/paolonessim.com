@@ -1,6 +1,7 @@
 import "@/styles/globals.css";
 
 import { siteConfig } from "@/config/site";
+import { themeClasses } from "@/config/themes";
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "next-themes";
 import { GeistSans } from "geist/font/sans";
@@ -84,7 +85,8 @@ export default function RootLayout({
                 <body>
                     <ThemeProvider
                         attribute="class"
-                        defaultTheme="dark"
+                        defaultTheme="system"
+                        themes={themeClasses}
                         enableSystem
                         disableTransitionOnChange
                     >

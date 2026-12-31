@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+import { themes } from "@/config/themes";
 import Link from "next/link";
 import { FileText, Mail, Search } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -124,8 +125,13 @@ export default function Dock() {
         return () => io.disconnect();
     }, []);
 
-    const current = mounted ? (theme === "system" ? resolvedTheme : theme) : "dark";
-    const next = current === "dark" ? "light" : "dark";
+    // The button steps through every theme in order, starting from the one in use.
+    const at = Math.max(
+        0,
+        themes.findIndex((t) => t.id === (mounted ? theme : "system")),
+    );
+    const next = themes[(at + 1) % themes.length];
+    const isDark = themes[at].id === "system" ? resolvedTheme === "dark" : themes[at].dark;
 
     return (
         <nav
@@ -186,12 +192,14 @@ export default function Dock() {
             </button>
             <button
                 type="button"
-                onClick={() => setTheme(next)}
+                onClick={() => setTheme(next.id)}
                 className={item}
-                aria-label={`Switch to ${next} mode`}
+                aria-label={`Theme: ${themes[at].label}. Switch to ${next.label}`}
             >
-                <ThemeIcon dark={mounted && current === "dark"} />
-                <Tip>{next === "dark" ? "Dark mode" : "Light mode"}</Tip>
+                <ThemeIcon dark={mounted && isDark} />
+                <Tip>
+                    {themes[at].label} → {next.label}
+                </Tip>
             </button>
         </nav>
     );
